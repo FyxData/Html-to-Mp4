@@ -1,0 +1,72 @@
+name: Render videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: "Input file path (default: input/videos.txt)"
+        required: false
+        default: "input/videos.txt"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: m
+        name: Parse input and build matrix
+        run: |
+          python scripts/parse_input.py "${{ inputs.input_file }}" > matrix.json
+          cat matrix.json
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-noto-ui-core || true
+      - name: Render video ${{ matrix.n }}
+        run: python scripts/render_video.py --input "${{ inputs.input_file }}" --index ${{ matrix.n }} --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.name }}
+          path: out/*.mp4
+          retention-days: 7
+
+  bundle:
+    needs: render
+    if: ${{ always() && needs.render.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: video-*
+          merge-multiple: true
+          path: all
+      - run: ls -lh all
+      - name: Bundle (download = one zip with all MP4s)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALL-VIDEOS
+          path: all/*.mp4
+          retention-days: 7
