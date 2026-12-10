@@ -1,0 +1,84 @@
+# FYX Video Bulk - input file
+# Global settings (har video ke liye default). Per-video override bhi ho sakta hai.
+voice: en-IN-NeerjaNeural
+rate: +0%
+resolution: 1920x1080
+fps: 30
+tail: 1.0
+audio_delay: 0.0
+
+=== VIDEO 1: Data Studio ===
+--- SCRIPT ---
+Welcome to Data Studio. Clean messy CSV and Excel files in your browser. It is free, it runs in your browser, and your files never leave your device.
+--- HTML ---
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:110px;margin:0;color:#2563eb;opacity:0;animation:in 1s .3s forwards}
+p{font-size:44px;margin:0;max-width:1300px;text-align:center;opacity:0;animation:in 1s 1.2s forwards}
+.bar{width:0;height:10px;background:#2563eb;border-radius:5px;animation:grow 6s 2s linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:900px}}
+</style></head><body><div class="wrap"><h1>Data Studio</h1><p>Clean messy CSV and Excel files in your browser.</p><div class="bar"></div></div></body></html>
+
+=== VIDEO 2: PDF Suite ===
+--- SCRIPT ---
+Welcome to PDF Suite. Compress, split and merge PDF files for free. It is free, it runs in your browser, and your files never leave your device.
+--- HTML ---
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:110px;margin:0;color:#dc2626;opacity:0;animation:in 1s .3s forwards}
+p{font-size:44px;margin:0;max-width:1300px;text-align:center;opacity:0;animation:in 1s 1.2s forwards}
+.bar{width:0;height:10px;background:#dc2626;border-radius:5px;animation:grow 6s 2s linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:900px}}
+</style></head><body><div class="wrap"><h1>PDF Suite</h1><p>Compress, split and merge PDF files for free.</p><div class="bar"></div></div></body></html>
+
+=== VIDEO 3: Mini BI ===
+--- SCRIPT ---
+Welcome to Mini BI. Turn any spreadsheet into a dashboard in seconds. It is free, it runs in your browser, and your files never leave your device.
+--- HTML ---
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:110px;margin:0;color:#16a34a;opacity:0;animation:in 1s .3s forwards}
+p{font-size:44px;margin:0;max-width:1300px;text-align:center;opacity:0;animation:in 1s 1.2s forwards}
+.bar{width:0;height:10px;background:#16a34a;border-radius:5px;animation:grow 6s 2s linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:900px}}
+</style></head><body><div class="wrap"><h1>Mini BI</h1><p>Turn any spreadsheet into a dashboard in seconds.</p><div class="bar"></div></div></body></html>
+
+=== VIDEO 4: Tool Four ===
+--- SCRIPT ---
+Welcome to Tool Four. Sample video four. Replace this with your own page. It is free, it runs in your browser, and your files never leave your device.
+--- HTML ---
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:110px;margin:0;color:#9333ea;opacity:0;animation:in 1s .3s forwards}
+p{font-size:44px;margin:0;max-width:1300px;text-align:center;opacity:0;animation:in 1s 1.2s forwards}
+.bar{width:0;height:10px;background:#9333ea;border-radius:5px;animation:grow 6s 2s linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:900px}}
+</style></head><body><div class="wrap"><h1>Tool Four</h1><p>Sample video four. Replace this with your own page.</p><div class="bar"></div></div></body></html>
+
+=== VIDEO 5: Tool Five ===
+--- SCRIPT ---
+Welcome to Tool Five. Sample video five. Replace this with your own page. It is free, it runs in your browser, and your files never leave your device.
+--- HTML ---
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#0b1020;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1{font-size:110px;margin:0;color:#ea580c;opacity:0;animation:in 1s .3s forwards}
+p{font-size:44px;margin:0;max-width:1300px;text-align:center;opacity:0;animation:in 1s 1.2s forwards}
+.bar{width:0;height:10px;background:#ea580c;border-radius:5px;animation:grow 6s 2s linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:900px}}
+</style></head><body><div class="wrap"><h1>Tool Five</h1><p>Sample video five. Replace this with your own page.</p><div class="bar"></div></div></body></html>
+
